@@ -1,9 +1,11 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { IconActivity, IconAlert, IconLock, IconOrg, IconOverview, IconSink, IconSource, Logo } from "./components/icons";
+import { ThemeCycleButton, ThemeSwitch } from "./components/ThemeToggle";
 import { Button, cx } from "./components/ui";
 import { api, onSessionExpired } from "./lib/api";
 import { useResource } from "./lib/hooks";
 import { Link, matchPath, useRouter } from "./lib/router";
+import { useTheme } from "./lib/theme";
 import { ActivityPage } from "./pages/Activity";
 import { NotFound } from "./pages/NotFound";
 import { OrganizationsPage } from "./pages/Organizations";
@@ -38,6 +40,7 @@ export function App() {
   const { location } = useRouter();
   const me = useResource(() => api.me(), []);
   const [expired, setExpired] = useState(false);
+  const { preference, setPreference } = useTheme();
 
   useEffect(() => onSessionExpired(() => setExpired(true)), []);
 
@@ -59,7 +62,9 @@ export function App() {
             );
           })}
         </nav>
+        <ThemeCycleButton preference={preference} onChange={setPreference} />
         <div className="sidebar-foot">
+          <ThemeSwitch preference={preference} onChange={setPreference} />
           {me.data && (
             <div className="whoami" title={me.data.email}>
               <span className="whoami-avatar" aria-hidden="true">

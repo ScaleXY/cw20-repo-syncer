@@ -1,9 +1,25 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f2f2ee" />
     <title>Repo Syncer</title>
+    <script>
+      // Resolve the color mode before first paint (no flash). Mirrors src/client/lib/theme.ts.
+      (function () {
+        var pref = "system";
+        try {
+          var stored = localStorage.getItem("repo-syncer:theme");
+          if (stored === "light" || stored === "dark") pref = stored;
+        } catch (e) {}
+        var dark = pref === "dark" || (pref === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", dark ? "#000000" : "#f2f2ee");
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

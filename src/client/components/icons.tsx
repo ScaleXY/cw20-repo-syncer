@@ -87,6 +87,12 @@ export const IconUser = make(["M4 21a8 8 0 0 1 16 0"], () => <circle cx="12" cy=
 export const IconPing = make(["M12 3v3", "M12 18v3", "M3 12h3", "M18 12h3"], () => <circle cx="12" cy="12" r="4" />);
 export const IconRetry = make(["M4 12a8 8 0 1 0 2.4-5.7", "M4 4v5h5"]);
 export const IconMenu = make(["M4 7h16", "M4 12h16", "M4 17h16"]);
+export const IconSun = make(
+  ["M12 2.5v2", "M12 19.5v2", "M4.6 4.6 6 6", "M18 18l1.4 1.4", "M2.5 12h2", "M19.5 12h2", "M4.6 19.4 6 18", "M18 6l1.4-1.4"],
+  () => <circle cx="12" cy="12" r="4" />,
+);
+export const IconMoon = make(["M20 14.2A8.2 8.2 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2z"]);
+export const IconMonitor = make(["M8.5 20.5h7", "M12 16.5v4"], () => <rect x="3" y="4" width="18" height="12.5" rx="2" />);
 
 /** Brand mark: one upstream node fanning out to two downstream nodes. */
 export function Logo({ size = 22 }: { size?: number }) {

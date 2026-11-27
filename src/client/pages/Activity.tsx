@@ -112,7 +112,7 @@ export function ActivityPage() {
           ))}
         </div>
         {(sources.data?.length ?? 0) > 1 && (
-          <>
+          <div className="toolbar-group">
             <label className="toolbar-label" htmlFor="activity-source">
               Source
             </label>
@@ -124,7 +124,7 @@ export function ActivityPage() {
                 </option>
               ))}
             </select>
-          </>
+          </div>
         )}
       </div>
 

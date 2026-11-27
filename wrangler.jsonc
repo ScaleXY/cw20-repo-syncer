@@ -15,7 +15,7 @@
       "binding": "DB",
       "database_name": "repo-syncer",
       // Replace with the database ID from wrangler d1 create.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "f9eaa65f-3284-4322-a7c6-6b8f12941966",
       "migrations_dir": "migrations"
     }
   ],
@@ -35,9 +35,9 @@
   // Re-dispatches jobs whose queue send failed, and prunes old history.
   "triggers": { "crons": ["*/15 * * * *"] },
   "vars": {
-    "ACCESS_TEAM_DOMAIN": "https://replace-me.cloudflareaccess.com",
-    "ACCESS_AUD": "",
-    "PUBLIC_BASE_URL": "",
+    "ACCESS_TEAM_DOMAIN": "https://scalexy.cloudflareaccess.com",
+    "ACCESS_AUD": "284744f876d3e181d59886afca8a21cc62e92b82be8a9be6c22b9e1ea96c10a5",
+    "PUBLIC_BASE_URL": "https://repo-syncer.scalexy.dev",
     "HISTORY_RETENTION_DAYS": "30"
   }
 }
