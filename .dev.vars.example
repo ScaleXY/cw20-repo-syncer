@@ -1,0 +1,4 @@
+# Generate a base64-encoded 32-byte key with: openssl rand -base64 32
+ENCRYPTION_KEY=
+# Local loopback development only. Never set this in production.
+ACCESS_DEV_BYPASS=true

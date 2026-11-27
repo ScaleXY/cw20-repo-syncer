@@ -1,0 +1,43 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "repo-syncer",
+  "main": "src/worker/index.ts",
+  "workers_dev": false,
+  "preview_urls": false,
+  "compatibility_date": "2026-11-27",
+  "observability": { "enabled": true, "traces": { "enabled": true } },
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api", "/api/*", "/webhooks", "/webhooks/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "repo-syncer",
+      // Replace with the database ID from wrangler d1 create.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "queues": {
+    "producers": [{ "binding": "JOBS", "queue": "repo-syncer-jobs" }],
+    "consumers": [
+      {
+        "queue": "repo-syncer-jobs",
+        "max_batch_size": 10,
+        "max_batch_timeout": 5,
+        // Keep in sync with MAX_QUEUE_RETRIES (checked by Vitest).
+        "max_retries": 6,
+        "dead_letter_queue": "repo-syncer-jobs-dlq"
+      }
+    ]
+  },
+  // Re-dispatches jobs whose queue send failed, and prunes old history.
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "vars": {
+    "ACCESS_TEAM_DOMAIN": "https://replace-me.cloudflareaccess.com",
+    "ACCESS_AUD": "",
+    "PUBLIC_BASE_URL": "",
+    "HISTORY_RETENTION_DAYS": "30"
+  }
+}
