@@ -1,6 +1,7 @@
 import { useId, useState } from "react";
 import type { Organization } from "../../shared/api";
 import { IconKey, IconOrg, IconPlus, IconSync, IconTrash } from "../components/icons";
+import { TokenHelper } from "../components/TokenHelper";
 import { useToast } from "../components/toast";
 import {
   Button,
@@ -19,6 +20,7 @@ import {
 } from "../components/ui";
 import { api, errorMessage } from "../lib/api";
 import { absoluteTime, daysUntil, githubUrl, plural } from "../lib/format";
+import { isGitHubLogin, type TokenUse } from "../lib/githubToken";
 import { useDocumentTitle, useResource } from "../lib/hooks";
 
 type DialogState = { kind: "add" } | { kind: "rotate"; org: Organization } | { kind: "delete"; org: Organization } | null;
@@ -246,6 +248,11 @@ function TokenDialog({ mode, org, onClose, onDone }: { mode: "add" | "rotate"; o
   const tokenId = useId();
 
   const cleanLogin = normalizeLogin(login);
+  const tokenOwner = mode === "rotate" ? (org?.login ?? null) : isGitHubLogin(cleanLogin) ? cleanLogin : null;
+  // Rotating: request what the org is actually used for (both when unused yet).
+  const [defaultUse] = useState<TokenUse>(() =>
+    org && (org.source_count || org.sink_count) ? { sources: org.source_count > 0, sinks: org.sink_count > 0 } : { sources: true, sinks: true },
+  );
   const loginError = mode === "add" && touched && !cleanLogin ? "Enter the organization's GitHub login." : null;
   const tokenError = touched && !token.trim() ? "Paste a personal access token." : null;
 
@@ -299,6 +306,8 @@ function TokenDialog({ mode, org, onClose, onDone }: { mode: "add" | "rotate"; o
           />
         </Field>
       )}
+      <TokenHelper owner={tokenOwner} defaultUse={defaultUse} />
+
       <Field label="Personal access token" htmlFor={tokenId} error={tokenError}>
         <input
           id={tokenId}
@@ -312,38 +321,6 @@ function TokenDialog({ mode, org, onClose, onDone }: { mode: "add" | "rotate"; o
           autoFocus={mode === "rotate"}
         />
       </Field>
-
-      <details className="disclosure">
-        <summary>Which permissions does the token need?</summary>
-        <div className="disclosure-body">
-          <p>
-            <strong>Fine-grained token</strong> (recommended), with this organization as the resource owner and access to the source and sink repositories:
-          </p>
-          <ul className="perm-list">
-            <li>
-              <span>Contents</span>
-              <span className="mono">Read and write</span>
-            </li>
-            <li>
-              <span>Webhooks</span>
-              <span className="mono">Read and write</span>
-              <span className="muted small">sources only</span>
-            </li>
-            <li>
-              <span>Workflows</span>
-              <span className="mono">Read and write</span>
-              <span className="muted small">if the source changes .github/workflows</span>
-            </li>
-            <li>
-              <span>Metadata</span>
-              <span className="mono">Read-only</span>
-            </li>
-          </ul>
-          <p className="muted small">
-            Classic token: <span className="mono">repo</span>, <span className="mono">admin:repo_hook</span>, and <span className="mono">workflow</span>.
-          </p>
-        </div>
-      </details>
 
       {error && <FormError message={error} />}
     </Dialog>

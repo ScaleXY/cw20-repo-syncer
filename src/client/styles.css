@@ -1314,6 +1314,83 @@ select.input {
   text-align: right;
 }
 
+/* "Get a token from GitHub" panel in the link-organization dialog */
+.token-helper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+.token-helper-title {
+  font-size: 13px;
+  font-weight: 600;
+}
+.token-helper-desc {
+  margin-top: 2px;
+  color: var(--text-3);
+  font-size: 12.5px;
+}
+.token-helper .perm-list {
+  font-size: 13px;
+}
+.token-helper-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+.choice-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+.choice-legend {
+  color: var(--text-2);
+  font-size: 12.5px;
+}
+.choice-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.choice {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 11px 0 9px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 550;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 120ms, border-color 120ms, color 120ms;
+}
+.choice:hover {
+  color: var(--text);
+}
+.choice input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.choice.is-on {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+.choice:has(input:focus-visible) {
+  box-shadow: var(--focus);
+}
+
 /* ==================================================================
    Copy field, key-values
    ================================================================== */
@@ -2307,6 +2384,14 @@ a.setup-step-title {
 }
 
 @media (max-width: 560px) {
+  .perm-list li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 2px;
+  }
+  .perm-list li .muted {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
   .stats {
     gap: 8px;
   }

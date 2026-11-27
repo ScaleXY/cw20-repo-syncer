@@ -6,7 +6,7 @@ A Cloudflare Worker verifies GitHub webhook signatures and saves deliveries and 
 
 ## GitHub credentials
 
-Link each source and sink owner with a PAT that can access its repositories. For fine-grained PATs, grant **Metadata** read, **Contents** read/write for fork sync and release creation, **Webhooks** read/write on sources managed by Repo Syncer, and **Workflows** read/write on sinks if upstream changes ever touch `.github/workflows` (GitHub refuses to sync those commits otherwise). For classic PATs, use `repo`, `admin:repo_hook`, and `workflow`. Confirm any required organization approval or SSO authorization.
+Link each source and sink owner with a PAT that can access its repositories. For fine-grained PATs, grant **Metadata** read, **Contents** read/write for fork sync and release creation, **Webhooks** read/write on sources managed by Repo Syncer, and **Workflows** read/write on sinks if upstream changes ever touch `.github/workflows` (GitHub refuses to sync those commits otherwise). For classic PATs, use `repo`, `admin:repo_hook`, and `workflow`. Confirm any required organization approval or SSO authorization. The **Link organization** dialog can open GitHub's new-token page with the name, owner, expiry and the exact permissions pre-filled (based on whether the organization holds sources, sinks, or both); you only pick the repositories there.
 
 ## Local development
 
